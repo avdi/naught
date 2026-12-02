@@ -3,8 +3,8 @@ source "https://rubygems.org"
 gemspec
 
 group :development do
-  # Duel requires Ruby 3.4 or later
-  gem "duel", ">= 0.3.0" if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.4")
+  # Duel requires Ruby 3.3 or later
+  gem "duel", ">= 0.3.2" if Gem::Version.new(RUBY_VERSION) >= Gem::Version.new("3.3")
   gem "stackprof", platforms: :mri
 end
 
