@@ -9,7 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
-    continue-on-error: ${{ endsWith(matrix.ruby-version, '-head') }}
+    # The development versions of Ruby run nightly instead (see nightly.yml)
     env:
       BUNDLE_WITHOUT: docs:typecheck
     strategy:
@@ -23,8 +23,6 @@ jobs:
           - '4.1'
           - 'jruby-10.0'
           - 'jruby-10.1'
-          - 'ruby-head'
-          - 'jruby-head'
     steps:
       - uses: actions/checkout@v7
       - name: Set up Ruby ${{ matrix.ruby-version }}

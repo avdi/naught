@@ -91,8 +91,7 @@ jobs:
           echo "::notice::Not merging: no checks ran on this commit"
           exit 0
         fi
-        # The Test workflow lets the unreleased Rubies (ruby-head and jruby-head) fail
-        failed=$(grep '^completed ' <<< "$checks" | grep -vE '^completed (success|neutral|skipped) |-head\)$' || true)
+        failed=$(grep '^completed ' <<< "$checks" | grep -vE '^completed (success|neutral|skipped) ' || true)
         if [ -n "$failed" ] || [[ "$status" =~ ^(failure|error)\  ]]; then
           echo "::notice::Not merging: some checks did not pass"
           printf '%s\n' "$failed"
